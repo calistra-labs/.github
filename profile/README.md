@@ -1,19 +1,24 @@
 # Calistra Labs
 
-Independently machine-verifiable world-record constructions and mathematical proof certificates. Every repository ships raw artifacts, standalone zero-dependency ISO C11 verifiers (`gcc` and `clang` `-O2 -std=c11 -pedantic-errors -Wall -Wextra -Werror`), SHA-256 manifests, and explicit comparison baselines.
+We publish mathematical constructions and proofs with the data needed to check them. [Chance Kremer’s research atlas](https://implicit.calistra.io/) collects the papers, results and verification guides.
 
-| Repository | Published Records | Independent Offline Verification |
-|---|---|---|
-| [`verified-constructions`](https://github.com/calistra-labs/verified-constructions) | 11 mutually non-dominated AES S-box circuits (`101g/GD=37` depth improvement over Few Shots PR #31 + `102g/GD=27` at `A=32` + `103g/GD=26` + 8 NIST-dominating points); 3 exact ternary matrix-multiplication schemes (`<3,4,4>`, `<4,4,6>`, `<4,5,5>`); 3 NIST GF(2^m) binary-field multipliers (`B-163`, `B-233`, `B-283`). | Exhaustive 256-input S-box + NCFF checks, exact algebraic matrix identities, and exhaustive polynomial field-multiplication identities. |
-| [`calistra-math-proofs`](https://github.com/calistra-labs/calistra-math-proofs) | 7 exact dyadic kissing-number upper-bound certificates (`d = 12..18`; `d = 15..18` improve prior bounds by 25 combined and are live on Henry Cohn's MIT table) and a 12-digit whole-line (ℝ) inviscid 1D gCLM transition enclosure `a_c ∈ (0.689066533700, 0.689066533702)` with 492 glued patches on `[0.58, 0.70]`. | Exact fraction-free Bareiss LDLᵀ + 256-bit fixed-point de Casteljau Bernstein branch-and-bound + 6-mode tamper rejection; outward-rounded IEEE-754 + 106-bit double-double radii-polynomial verification and 491-junction gluing. |
+## Kissing numbers · 17 December 2026
 
-## Verification Standard
+[Compare all 42 dimensions](https://github.com/calistra-labs/calistra-math-proofs/tree/main/kissing-upper-bounds) · [Inspect 13 constructions](https://github.com/calistra-labs/calistra-math-proofs/tree/main/kissing-lower-bounds/december-17) · [Read the 5D–7D argument](https://github.com/calistra-labs/calistra-math-proofs/tree/main/kissing-upper-bounds/low-dimensions)
 
-All published repositories compile and pass offline from a clean checkout with zero external dependencies:
+Our 41 upper certificates improve 32 entries in the [December 17 Cohn table](https://cohn.mit.edu/kissing-numbers/) and tie nine. Including [Qiyuan Gu’s bounds](https://doi.org/10.5281/zenodo.25225801) leaves 30 improvements. The largest gain in a construction is **32,188 more spheres in 37 dimensions**, for a total of **593,504**.
 
-```sh
-sh verify_all.sh
-sha256sum -c SHA256SUMS
-```
+Dimensions **5, 6 and 7 remain open**. Their intervals are 40–43, 72–75 and 126–130. We ruled out 23 restricted cases in 5D. The broader 43-point calculation still has 34 surviving profiles.
 
-Contact: `contact@calistra.org`
+## Public repositories
+
+| Repository | What you can check |
+| --- | --- |
+| [Mathematical proofs](https://github.com/calistra-labs/calistra-math-proofs) | Kissing numbers, sphere packing, spherical and Grassmannian codes, harmonic energy, Ramsey bounds, I3322 and more. |
+| [Verified constructions](https://github.com/calistra-labs/verified-constructions) | AES S-box circuits, exact ternary matrix multiplication and binary-field multipliers. |
+| [Flat-band Cooper pairing](https://github.com/calistra-labs/certified-flatband-cooper-pairing) | Two-hole binding on an infinite repulsive Hubbard strip, with a supplement, C11 checker and transcripts. |
+| [Unit-distance graphs](https://github.com/calistra-labs/tetrahedron-free-3d-unit-distance) | A 2,578-vertex tetrahedron-free six-chromatic graph in three dimensions, with exact coordinates and LRAT proofs. |
+
+The [spherical-code archive](https://github.com/calistra-labs/calistra-math-proofs/tree/main/spherical-codes) contains **6,474** configurations. The [December 17 credit count](https://github.com/calistra-labs/calistra-math-proofs/blob/main/spherical-codes/credits-2026-12-17.tsv) records **9,448** entries in the public table. These numbers measure different things.
+
+The mathematical archive also includes [37 sphere packing bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/main/sphere-packing-upper-bounds), [1,597 harmonic energy lower bounds and 40 exact minima](https://github.com/calistra-labs/calistra-math-proofs/tree/main/harmonic-energy) and [22 Ramsey lower bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/main/ramsey-lower-bounds). Each directory describes its verification requirements and any assumptions.
